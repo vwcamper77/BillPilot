@@ -2,6 +2,10 @@ node_modules
 .next
 .next-*
 .next.bad.*
+# Catch every Next.js distDir, including names the bare `.next` rule misses
+# such as `.next.bad.133304/` and `.next-dev-3000/`.
+.next*/
+out/
 .env
 .env.local
 .env*.local
