@@ -31,13 +31,21 @@ export async function POST(request) {
   const body = await request.text();
 
   let verifiedEventId = "";
+  let stripe;
+  let event;
   try {
-    const stripe = getStripeClient();
-    const event = stripe.webhooks.constructEvent(
+    stripe = getStripeClient();
+    event = stripe.webhooks.constructEvent(
       body,
       signature,
       process.env.STRIPE_WEBHOOK_SECRET,
     );
+  } catch (error) {
+    safeError("[stripe-webhook] signature verification failed", { type: "webhook_signature" });
+    return NextResponse.json({ ok: false, error: "Invalid Stripe signature." }, { status: 400 });
+  }
+
+  try {
     verifiedEventId = event.id;
     const wasInserted = await markStripeEventProcessed(event.id, {
       type: event.type,
@@ -55,7 +63,7 @@ export async function POST(request) {
     await failStripeEvent(verifiedEventId, error).catch(() => undefined);
     safeError("[stripe-webhook] failed", { type: "webhook_error" });
     return NextResponse.json(
-      { ok: false, error: error?.message || "Webhook processing failed." },
+      { ok: false, error: "Webhook processing failed." },
       { status: 500 },
     );
   }

@@ -38,7 +38,7 @@ export async function POST(request) {
   } catch (error) {
     const status = error?.code?.startsWith?.("auth/") ? 401 : 500;
     return NextResponse.json(
-      { ok: false, error: error?.message || "Could not open the subscription portal." },
+      { ok: false, error: status === 401 ? "Sign in again to manage billing." : "Could not open the subscription portal." },
       { status },
     );
   }

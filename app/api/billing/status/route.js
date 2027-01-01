@@ -39,7 +39,7 @@ export async function GET(request) {
   } catch (error) {
     const status = error?.code?.startsWith?.("auth/") ? 401 : 500;
     return NextResponse.json(
-      { ok: false, error: error?.message || "Could not load billing status." },
+      { ok: false, error: status === 401 ? "Sign in again to load billing status." : "Could not load billing status." },
       { status },
     );
   }

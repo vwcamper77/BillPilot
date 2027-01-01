@@ -64,7 +64,7 @@ async function renderLegacyFlow(sessionId) {
         <p className="billing-status-copy">
           {confirmed ? "Your verified payment includes 90 days of early access." : "No access or purchase is created until the signed Stripe webhook confirms payment."}
         </p>
-        <p className="billing-success-question">Will my money last until I'm paid?</p>
+        <p className="billing-success-question">Will my money last until I&apos;m paid?</p>
         <p className="billing-status-copy">Your feedback will directly shape what gets built next.</p>
         {accessMessage ? <p className="helper-text billing-success">{accessMessage}</p> : null}
         {accessError ? <p className="helper-text billing-error">{accessError}</p> : null}
