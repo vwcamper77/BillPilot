@@ -1,9 +1,12 @@
+import { securityHeaders } from "./lib/security/headers.mjs";
+
 const isDev = process.env.NODE_ENV !== "production";
 const devDistDir = process.env.NEXT_DIST_DIR;
 const isWindowsBuildHost = process.platform === "win32";
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   ...(isDev && devDistDir ? { distDir: devDistDir } : {}),
   ...(isWindowsBuildHost
     ? {
@@ -19,6 +22,10 @@ const nextConfig = {
     // success page's carries a Stripe session id. Neither should leak via
     // the Referer header if either page ever links out.
     return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
       {
         source: "/access/claim",
         headers: [{ key: "Referrer-Policy", value: "no-referrer" }],

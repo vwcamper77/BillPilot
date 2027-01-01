@@ -104,7 +104,7 @@ function SplitFundingFields({ idPrefix, amount, values, onChange, limits, displa
         ? `Savings are short by ${formatCurrency(savingsAmount - limits.savings, displayCurrency)}.`
         : "";
 
-  function useRemaining(field) {
+  function applyRemaining(field) {
     const currentValue = field === "currentBalanceContribution" ? currentAmount : savingsAmount;
     if (remaining <= 0) return;
     onChange(field, String(roundCurrency(currentValue + remaining)));
@@ -150,10 +150,10 @@ function SplitFundingFields({ idPrefix, amount, values, onChange, limits, displa
       </div>
       {remaining > 0 ? (
         <div className="funding-remaining-actions">
-          <button className="secondary-button small-button" type="button" onClick={() => useRemaining("currentBalanceContribution")}>
+          <button className="secondary-button small-button" type="button" onClick={() => applyRemaining("currentBalanceContribution")}>
             Put remaining {formatCurrency(remaining, displayCurrency)} into current balance
           </button>
-          <button className="secondary-button small-button" type="button" onClick={() => useRemaining("savingsContribution")}>
+          <button className="secondary-button small-button" type="button" onClick={() => applyRemaining("savingsContribution")}>
             Put remaining {formatCurrency(remaining, displayCurrency)} into savings
           </button>
         </div>

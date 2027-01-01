@@ -1,0 +1,13 @@
+{
+  "extends": "next/core-web-vitals",
+  "ignorePatterns": [
+    ".next/",
+    ".next*/",
+    "out/",
+    "node_modules/",
+    "functions/",
+    "marketing/",
+    "output/",
+    "ClearTill_Lead_Magnet_Package/"
+  ]
+}

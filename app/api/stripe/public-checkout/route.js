@@ -68,8 +68,9 @@ export async function POST(request) {
       return NextResponse.json({ error: error.message }, { status: 429 });
     }
 
+    console.error("[public-checkout] failed", { code: error?.code || "unknown" });
     return NextResponse.json(
-      { error: error?.message || "Could not create a Stripe Checkout session." },
+      { error: "Could not create a Stripe Checkout session." },
       { status: 500 },
     );
   }
